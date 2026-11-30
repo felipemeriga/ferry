@@ -114,3 +114,7 @@ export function formatDate(secs: number | null) {
     ...(sameYear ? { hour: "2-digit", minute: "2-digit" } : { year: "numeric" }),
   });
 }
+
+export const isMac = navigator.userAgent.includes("Mac");
+/** Where secrets are stored, for UI text. */
+export const KEYCHAIN = isMac ? "macOS Keychain" : "system keyring";

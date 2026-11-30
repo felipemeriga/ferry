@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { api, asError, type Auth, type Remote } from "./api";
+import { api, asError, KEYCHAIN, type Auth, type Remote } from "./api";
 import { Modal } from "./dialogs";
 
 type Props = {
@@ -107,7 +107,7 @@ export function RemoteForm({ initial, homeDir, onSaved, onClose }: Props) {
             <label className="field">
               <span>Passphrase (only if the key has one)</span>
               <input type="password" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={initial ? "Unchanged" : ""} />
-              <small>Saved in the macOS Keychain, never in a file.</small>
+              <small>Saved in the {KEYCHAIN}, never in a file.</small>
             </label>
           </>
         )}
@@ -115,7 +115,7 @@ export function RemoteForm({ initial, homeDir, onSaved, onClose }: Props) {
           <label className="field">
             <span>Password (optional — asked on connect if empty)</span>
             <input type="password" value={secret} onChange={(e) => setSecret(e.target.value)} placeholder={initial ? "Unchanged" : ""} />
-            <small>Saved in the macOS Keychain, never in a file.</small>
+            <small>Saved in the {KEYCHAIN}, never in a file.</small>
           </label>
         )}
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import { api, asError, joinPath, type AppError, type Listing, type Remote } from "./api";
+import { api, asError, isMac, joinPath, KEYCHAIN, type AppError, type Listing, type Remote } from "./api";
 import { DialogProvider, useDialogs } from "./dialogs";
 import { FilePane } from "./FilePane";
 import { ImportDialog, RemoteForm } from "./RemoteForm";
@@ -176,7 +176,7 @@ function Ferry() {
   async function deleteRemote(r: Remote) {
     const ok = await dialogs.confirm({
       title: `Remove ${r.name}?`,
-      message: <p>The saved connection and any secret in the Keychain are removed. Nothing on the server changes.</p>,
+      message: <p>The saved connection and any secret in the {KEYCHAIN} are removed. Nothing on the server changes.</p>,
       confirmLabel: "Remove",
       danger: true,
     });
@@ -380,7 +380,7 @@ function Ferry() {
       <main className="main">
         <div className="panes">
           <FilePane
-            title={<>💻 This Mac</>}
+            title={<>💻 {isMac ? "This Mac" : "This computer"}</>}
             listing={local.listing}
             loading={local.loading}
             error={local.error}

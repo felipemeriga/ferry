@@ -1,3 +1,4 @@
+import { KEYCHAIN } from "./api";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Promise-based modal dialogs: `await dialogs.confirm(...)`, `await dialogs.prompt(...)`. */
@@ -146,7 +147,7 @@ function PromptDialog({ opts, onDone }: { opts: PromptOpts; onDone: (v: PromptRe
         {opts.remember && (
           <label className="check">
             <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
-            Save in macOS Keychain
+            Save in {KEYCHAIN}
           </label>
         )}
         <div className="modal-actions">
